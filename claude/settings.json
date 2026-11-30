@@ -70,7 +70,13 @@
   "autoMode": {
     "allow": [
       "$defaults",
-      "Edit(.claude/skills/)"
+      "Edit(.claude/skills/)",
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(az * delete:*)"
     ]
   }
 }

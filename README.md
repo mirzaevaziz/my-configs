@@ -167,7 +167,7 @@ Reload a running instance with `cmd+shift+,`. Validate edits with `ghostty +vali
 
 [Fish shell](https://fishshell.com) config. Mirror of `~/.config/fish/` (excludes `fish_variables`, history, and auto-generated completions).
 
-The `club2` and `abha` ssh aliases in the live `config.fish` are host-specific and deliberately not mirrored. `ca` launches `claude --permission-mode auto` (classifier-gated, not skip-all), `co` launches `copilot --assisted-approval` (safety-judge-gated, the Copilot counterpart of auto mode); the bare commands stay stock. `mr` is `mise run`. Secrets live in the machine-local [`~/.config/mise/config.local.toml`](#miseglobaltoml), never in `config.fish`.
+The `club2` and `abha` ssh aliases in the live `config.fish` are host-specific and deliberately not mirrored. `ca` launches `claude --permission-mode auto` (classifier-gated, not skip-all), `co` launches `copilot` with `--no-ask-user`, session sync off and built-in MCPs disabled (no approval-mode flag); the bare commands stay stock. `mr` is `mise run`. Secrets live in the machine-local [`~/.config/mise/config.local.toml`](#miseglobaltoml), never in `config.fish`.
 
 ### `config.fish`
 
@@ -270,7 +270,7 @@ To re-sync, read each key back with `defaults read` (or `defaults -currentHost r
 Global Claude Code settings, copied from `~/.claude/settings.json`.
 
 - **Model:** Opus at `high` effort, `latest` update channel, `dark-ansi` theme.
-- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Edits under `.claude/skills/` are always allowed. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
+- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Auto mode always allows edits under `.claude/skills/` plus `dotnet build`/`dotnet test`, and soft-denies `az * delete`. The live `autoMode.environment` block (work org context) is host-specific and not mirrored. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
 - **Off:** claude.ai connectors, bundled skills, workflows, artifacts.
 - **Plugins:** `caveman`, `ponytail` and [`claude-hud`](#claude-hud), each with its GitHub marketplace listed so a fresh machine can install them, plus `mattpocock-skills` from the built-in `claude-plugins-official` marketplace.
 - **Status line:** points at the claude-hud wrapper below.

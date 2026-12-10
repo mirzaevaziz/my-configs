@@ -20,7 +20,7 @@ Language runtimes are not in the `Brewfile`; [mise](#miseglobaltoml) owns them. 
 
 Global [mise](https://mise.jdx.dev) config, goes to `~/.config/mise/config.toml`. Named `global.toml` here because mise reads a `mise/config.toml` in any project dir as that project's config, which would make this repo an untrusted mise project. **The rule: mise owns language runtimes and the tools their package managers install; brew keeps everything else** (fd, fzf, gh, ripgrep, lazygit, neovim, …). Unpinned everyday CLIs gain nothing from mise, and `config.fish` runs `zoxide`/`fzf` before mise activates.
 
-- **Runtimes:** .NET SDK 10, node LTS, python 3.14, uv, rust stable, and pwsh (Microsoft's self-contained tarball via aqua; brew's `powershell` formula would pull in the brew `dotnet` formula). Rust goes through rustup underneath and reuses `~/.rustup` and `~/.cargo`. Brew's `python@3.14` stays only as `azure-cli`'s dependency; azure-cli stays on brew, the install path Microsoft supports.
+- **Runtimes:** .NET SDK 10, node LTS, python 3.14, uv, rust stable, and pwsh (Microsoft's self-contained tarball via aqua; brew's `powershell` formula would pull in the brew `dotnet` formula). Rust goes through rustup underneath and reuses `~/.rustup` and `~/.cargo`. Brew's `python@3.14` stays only as `azure-cli`'s dependency; azure-cli stays on brew, the install path Microsoft supports. Homebrew moved it from a formula to a cask (`cask "azure-cli"`); a leftover formula install stops upgrading, so replace it with `brew uninstall --formula azure-cli && brew install --cask azure-cli` (extensions and login in `~/.azure` survive).
 - **.NET:** mise's SDKs share one root, `~/.local/share/mise/dotnet-root`, so a project needing another SDK pins it in its own `mise.toml` and the `dotnet` host picks by `global.json`, else the newest. Nothing lives in `/usr/local/share/dotnet`. Installing any SDK rewrites the shared `dotnet` host in place, after which macOS kills it on launch (exit 137); `cp -p dotnet dotnet.new && mv -f dotnet.new dotnet` in that root fixes it, and `upd-pkg` does this after `mise upgrade`.
 - **dotnet tools** are `dotnet:` entries, not `dotnet tool -g`: `dotnet-ef` held to `10`, `roslyn-language-server` with `prerelease = true` (it ships prereleases only). mise has no `--ignore-failed-sources`, so `upd-pkg` runs `mise upgrade` from `~`: inside the work repos their `NuGet.config` clears sources and maps `*` to the corporate feed, so nuget.org tools fail there; installed tools keep working.
 - **npm globals** are `npm:` entries (`confluence-cli`), not `npm -g`.
@@ -269,8 +269,8 @@ To re-sync, read each key back with `defaults read` (or `defaults -currentHost r
 
 Global Claude Code settings, copied from `~/.claude/settings.json`.
 
-- **Model:** Opus at `high` effort, `latest` update channel, `dark-ansi` theme.
-- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Auto mode always allows edits under `.claude/skills/` plus `dotnet build`/`dotnet test`, and soft-denies `az * delete`. The live `autoMode.environment` block (work org context) is host-specific and not mirrored. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
+- **Model:** Opus at `high` effort, `latest` update channel, `dark-ansi` theme. `modelSettings` gives every model a 1M-token `autoCompactWindow`, and Fable 5.2 `xhigh` effort.
+- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Auto mode always allows edits under `.claude/skills/` plus `dotnet build`/`dotnet test`, and soft-denies `az * delete`. The live `autoMode.environment` block (work org context) and the `PreToolUse` hook running `~/.claude/hooks/rcm-guards.py` are work-only and not mirrored. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
 - **Off:** claude.ai connectors, bundled skills, workflows, artifacts.
 - **Plugins:** `caveman`, `ponytail` and [`claude-hud`](#claude-hud), each with its GitHub marketplace listed so a fresh machine can install them, plus `mattpocock-skills` from the built-in `claude-plugins-official` marketplace.
 - **Status line:** points at the claude-hud wrapper below.
@@ -298,7 +298,7 @@ defaults import com.vorssaint.utils vorssaint/com.vorssaint.utils.plist
 
 ## `handy/settings_store.json`
 
-[Handy](https://handy.computer) speech-to-text settings (`brew install --cask handy`). Whisper Large v3 (Q8), push-to-talk, language `auto` with spoken languages `en`, `ru`, filler-word removal on, and **Translate to English off**. With it on, Whisper outputs English for Russian speech. The toggle is hard to find in the UI, so this file is the reliable place to set it. Machine-local keys are stripped: post-processing API keys, onboarding and what's-new state, and microphone, output-device and GPU picks.
+[Handy](https://handy.computer) speech-to-text settings (`brew install --cask handy`). Whisper Large v3 (Q8), push-to-talk, language `en` (set `auto` to transcribe Russian) with spoken languages `en`, `ru`, filler-word removal on, and **Translate to English off**. With it on, Whisper outputs English for Russian speech. The toggle is hard to find in the UI, so this file is the reliable place to set it. Machine-local keys are stripped: post-processing API keys, onboarding and what's-new state, and microphone, output-device and GPU picks.
 
 Restore with Handy quit:
 
@@ -314,6 +314,10 @@ Personal agent skills, packaged as `SKILL.md` files with frontmatter (`name`, `d
 
 - **[`engineering/cleanup-branches`](skills/engineering/cleanup-branches/SKILL.md)** — Delete unwanted local branches from every git repo under the current working directory. Protects `main` / `master` / `develop` and the currently checked-out branch; confirms the full list before deleting.
 - **[`engineering/create-branch`](skills/engineering/create-branch/SKILL.md)** — Create the same logically-named branch across one or more selected repos under the current working directory. Each repo resolves its own naming template via `git config branch.naming.template` (with a sensible default); branches are created locally from a freshly-fetched `origin/main`.
+- **[`engineering/review-bundle`](skills/engineering/review-bundle/SKILL.md)** — Run three reviews (code-review, security-review, simplify) over the current diff, collect every finding into one markdown file, then hand it to `/grill-with-docs`.
+- **[`engineering/writing-great-skills`](skills/engineering/writing-great-skills/SKILL.md)** — Reference for writing and editing skills: the vocabulary and principles that make a skill predictable. Manual-only (`disable-model-invocation`), with a `GLOSSARY.md` of its terms.
+
+Not mirrored from `~/.claude/skills`: the `rcm-*` skills (work-only), `connect-gpu-server` (names a private host), and `caveman`, `find-skills`, `herdr`, `socratic-tutor` (third-party).
 
 ## Third-party skills (not versioned)
 

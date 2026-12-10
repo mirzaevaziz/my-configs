@@ -1,10 +1,6 @@
 tap "chrisedwards/tap", "https://github.com/ChrisEdwards/homebrew-tap", trusted: true
 tap "homebrew-ffmpeg/ffmpeg"
 tap "powershell/tap", trusted: true
-# Interpreted, interactive, object-oriented programming language
-brew "python@3.14"
-# Microsoft Azure CLI 2.0
-brew "azure-cli"
 # Tool for emulating mouse and keyboard events
 brew "cliclick"
 # Container runtimes on MacOS (and Linux) with minimal setup
@@ -51,6 +47,8 @@ brew "pandoc"
 brew "poppler"
 # Implementation of Telnet and SSH
 brew "putty"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # 7-Zip is a file archiver with a high compression ratio
@@ -77,10 +75,13 @@ brew "zoxide"
 brew "chrisedwards/tap/abacus", trusted: true
 # Play, record, convert, and stream audio and video
 brew "homebrew-ffmpeg/ffmpeg/ffmpeg", args: ["with-zimg"], trusted: true
+# Microsoft Azure CLI 2.0
+cask "azure-cli"
 # Display management tool
 cask "betterdisplay"
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
+# JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Speech to text application
 cask "handy"

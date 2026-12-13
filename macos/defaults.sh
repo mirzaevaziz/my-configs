@@ -44,8 +44,6 @@ defaults write com.apple.finder FXPreferredViewStyle -string Nlsv  # list view
 # --- App Shortcuts (System Settings > Keyboard > Keyboard Shortcuts > App Shortcuts)
 # frees cmd+h for the editors' own bindings; titles must match the menu item exactly
 defaults write com.microsoft.VSCode NSUserKeyEquivalents -dict-add "Hide Visual Studio Code" '@~^$h'
-defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict-add "Hide Ghostty" '@~^$h'
-defaults write com.mitchellh.ghostty NSUserKeyEquivalents -dict-add "Move Tab to New Window" '@$w'
 
 # --- System keyboard shortcuts ----------------------------------------------
 # Raw AppleSymbolicHotKeys entries. Known ids: 28-31 and 184 screenshots (Vorssaint owns them),

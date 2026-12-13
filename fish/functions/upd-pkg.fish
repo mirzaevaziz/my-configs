@@ -40,11 +40,13 @@ function upd-pkg --description 'Update brew (--greedy), mise tools, az extension
     set -l host ~/.local/share/mise/dotnet-root/dotnet
     cp -p $host $host.new; and mv -f $host.new $host; or __upd_fail 'refresh dotnet host'
 
-    # 3. az CLI extensions
-    __upd_hdr 'az extensions'
-    for e in (az extension list --query '[].name' -o tsv)
-        set_color yellow; echo "→ $e"; set_color normal
-        az extension update -n $e; or __upd_fail $e
+    # 3. az CLI extensions, only where az is installed
+    if command -q az
+        __upd_hdr 'az extensions'
+        for e in (az extension list --query '[].name' -o tsv)
+            set_color yellow; echo "→ $e"; set_color normal
+            az extension update -n $e; or __upd_fail $e
+        end
     end
 
     # 4. App Store apps. mas 7+ needs root to update; needs the App Store app signed in.

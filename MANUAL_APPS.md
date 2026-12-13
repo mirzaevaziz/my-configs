@@ -23,7 +23,6 @@ never brewed. Adopting is only worth it for the one-command restore on a new Mac
 | AnyDesk | `anydesk` | yes |
 | Claude | `claude` | yes |
 | DBeaver | `dbeaver-community` | yes |
-| Ghostty | `ghostty` | yes (Sparkle) |
 | GitHub Desktop | `github` | yes |
 | Google Chrome | `google-chrome` | yes |
 | Logi Options+ | `logi-options-plus` | yes |
@@ -41,6 +40,7 @@ Reinstall from the vendor site.
 | App | Where from |
 |---|---|
 | PuntoSwitcher | yandex.ru/soft/punto |
+| Rex | vendor download |
 | Vorssaint | vendor download |
 
 ## Managed by work (MDM / Office installer)

@@ -50,7 +50,7 @@ Neovim configuration — a [`kickstart.nvim`](https://github.com/nvim-lua/kickst
 - `flash.lua` — `f`/`F` jump and treesitter-node motions, `r`/`R` operators, `<C-s>` toggle in search. Char mode stays off so `t`/`T` remain stock vim.
 - `lists.lua` — `<leader>x` / `<leader>X` toggle the quickfix and location lists, which are separate and do not share commands.
 - `scrolling.lua` — `<C-d>`/`<C-u>` and `n`/`N` re-centre the cursor after moving.
-- `markdown.lua` — markdown reading. Buffers open as plain source; `<leader>mv` toggles the rendered view (render-markdown.nvim plus snacks.nvim inline images — Ghostty speaks the kitty graphics protocol, so images draw in the buffer), and `<leader>mp` opens markdown-preview.nvim in a browser for what the terminal cannot draw, i.e. mermaid and math. markdown-preview runs from its bundled node app, built once with `cd .../markdown-preview.nvim/app && npx yarn install`; the upstream prebuilt binary is unsigned and macOS refuses to exec it (`E903: Unknown system error -88`), so do not let `mkdp#util#install()` restore an `app/bin/` — it takes priority over the node path.
+- `markdown.lua` — markdown reading. Buffers open as plain source; `<leader>mv` toggles the rendered view (render-markdown.nvim plus snacks.nvim inline images, which draw in the buffer on a terminal that speaks the kitty graphics protocol), and `<leader>mp` opens markdown-preview.nvim in a browser for what the terminal cannot draw, i.e. mermaid and math. markdown-preview runs from its bundled node app, built once with `cd .../markdown-preview.nvim/app && npx yarn install`; the upstream prebuilt binary is unsigned and macOS refuses to exec it (`E903: Unknown system error -88`), so do not let `mkdp#util#install()` restore an `app/bin/` — it takes priority over the node path.
 
 **Other changes from stock kickstart:** relative line numbers; telescope `find_files` and `live_grep` show hidden files but exclude `.git/`; blink.cmp uses the `super-tab` preset plus `<CR>` to accept; neo-tree gets vim-style `h`/`l` folder navigation (stock leaves `h` unmapped and binds `l` to `focus_preview`).
 
@@ -129,39 +129,26 @@ Then fully quit VS Code (`cmd+Q`) and reopen. Equivalent to System Settings → 
 - `cmd+; cmd+l` — rerun last test (replaces default debug-last-run binding)
 - `ctrl+shift+alt+w` — close panel
 
-## `ghostty/config`
+## `rex/init.lua`
 
-[Ghostty](https://ghostty.org) terminal config. Mirror of `~/.config/ghostty/config`. Theme and font match Neovim's `tokyonight-night` and JetBrainsMono Nerd Font.
-
-**`hjkl` across four modifiers — mirrors [the VS Code layers](#vs_codekeybindingsjson):**
+Rex terminal config. Mirror of `~/.config/rex/init.lua`. The bindings are ported from [`zed/keymap.json`](#zed).
 
 | keys | action |
 | --- | --- |
-| `cmd+h` / `cmd+l` | previous / next tab |
-| `cmd+j` / `cmd+k` | scroll the scrollback down / up |
-| `cmd+shift+hjkl` | new split left / down / up / right |
-| `cmd+opt+hjkl` | focus the split left / below / above / right (spatial) |
-| `cmd+ctrl+h` / `cmd+ctrl+l` | shrink / grow the focused split by 10 |
-| `cmd+ctrl+j` / `cmd+ctrl+k` | move the active tab left / right |
+| `cmd+j` / `cmd+k` | previous / next tab |
+| `cmd+l` | focus the next pane (macOS owns `cmd+h`) |
+| `cmd+shift+hjkl` | move the pane left / down / up / right |
+| `cmd+opt+hjkl` | focus the pane left / below / above / right |
+| `cmd+ctrl+h` / `cmd+ctrl+l` | resize the pane left / right |
+| `cmd+ctrl+j` / `cmd+ctrl+k` | move the tab backward / forward |
+| `cmd+opt+f`, `cmd+ctrl+enter` | zoom the pane |
+| `cmd+shift+enter` | new tab |
+| `cmd+[` / `cmd+]` | previous / next tab |
+| `cmd+r` | rename the tab |
+| `shift+enter` | send `alt+enter` |
+| `cmd+ctrl+p` | session picker, moved off `cmd+k` |
 
-Tabs moved to `h`/`l` so `j`/`k` could take scrollback, matching vim's vertical motion. Split *cycling* was dropped in the trade — `cmd+opt+hjkl` already focuses splits spatially, which is strictly better. Scrollback is bound as `text:` sending PgDn/PgUp rather than Ghostty's `scroll_page_down`/`scroll_page_up`: alt-screen TUIs (Claude Code, nvim) scroll themselves and ignore the terminal's own scrollback actions. Plain shell scrollback still answers to `shift+fn+up` / `shift+fn+down`.
-
-The VS Code analogue of `cmd+shift+hjkl` *moves* the editor into the group in that direction. Ghostty 1.3.1 has no move-surface-between-splits action, so these create a split instead — the closest available behavior.
-
-Ghostty defaults left in place: `cmd+t` new tab, `cmd+n` new window, `cmd+1`–`cmd+8` goto tab, `cmd+9` last tab, `cmd+opt+w` close tab, `cmd+d` split right, `cmd+shift+enter` split zoom, `cmd+ctrl+=` equalize. Two defaults are explicitly `unbind`-ed: `cmd+shift+d` (split down) since `cmd+shift+j` owns that direction, and `cmd+shift+w` (close window) to free the key for a macOS App Shortcut on "Move Tab to New Window". Defaults and overrides merge — `ghostty +list-keybinds` prints the resolved set.
-
-Note `cmd+shift+[` / `cmd+shift+]` still switch tabs here as a Ghostty default, while [`vs_code/keybindings.json`](#vs_codekeybindingsjson) unbinds them.
-
-`cmd+h` only reaches Ghostty once macOS "Hide" is reassigned. Per machine, not synced by this repo:
-
-```sh
-defaults write com.mitchellh.ghostty NSUserKeyEquivalents \
-  -dict-add "Hide Ghostty" '@~^$h'
-```
-
-Reload a running instance with `cmd+shift+,`. Validate edits with `ghostty +validate-config`.
-
-**Telling tabs apart.** Ghostty 1.3.1 has no per-tab color: on macOS the tab bar inherits the surface background, so the only way to tint one tab is `OSC 11`, which repaints that tab's whole background. Colored backgrounds per project were tried and dropped — they fight the `tokyonight-night` theme the editor is matched to. What ships instead is a colored dot in the tab title, driven from the shell: [`fish/functions/fish_title.fish`](#functions) and [`ssh.fish`](#functions).
+Validate edits with `rex config check`, apply them with `rex config reload`.
 
 ## `fish/`
 
@@ -180,8 +167,8 @@ Locale, PATH, `zoxide`/`fzf` init, aliases, a static copy of `brew shellenv fish
 - **`repos-diff [dir] [--full|-f]`** — review unmerged work across every repo under `dir` (default cwd), straight to the terminal. Per repo it diffs from the merge-base with `origin/HEAD`, so you see everything the branch added, committed or not — the same range a reviewer sees on the PR page — falling back to `HEAD` (uncommitted only) where there is no default branch. Clean repos and `_tmp` scratch dirs are skipped. Default output is a `--stat` summary; `--full` prints the whole diff.
 - **`repos-review [dir]`** — opens the Neovim panel above (`repo_diff.lua`) on `dir` (default cwd) in its own instance, so the scope is the shell's cwd rather than an editing session's. Pairs with **`repos-diff`**, which dumps the same changes to the terminal instead.
 - **`cs`** / **`cs-update-all`** — codebase-search helpers.
-- **`upd-pkg`** — update everything installed, in this order: `brew update` + `brew upgrade --greedy` (mise itself included), `mise upgrade` for every global mise tool (SDK, runtimes, pwsh, `dotnet:` and `npm:` tools), az CLI extensions, `sudo mas upgrade` for App Store apps (mas 7+ needs root; the App Store app must be signed in), then `sudo softwareupdate -i -a` for macOS updates (no `-R`, so it never reboots mid-run; `-a` skips major OS upgrades). Repo-local tools in `.config/dotnet-tools.json` are left to each repo. Each step prints a cyan banner and closes with `✓ <step> done` or a red `✗ <step> failed: <what>` (an extension, or which command failed); the run ends with `✓ all done` or `✗ finished with failures: …` and exit status 1.
-- **`fish_title`** — the Ghostty tab label: a colored dot plus the shortened cwd. The dot is the point — `~/Projects/adnoc` is blue, `epam` green, `self` purple, `skills` yellow, `~/learn-terminal` orange, anything else white, and a shell with `SSH_TTY` set is red. Fish re-runs `fish_title` every prompt, so the dot follows `cd` with nothing to trigger by hand. See [why it is a dot and not a colored tab](#ghosttyconfig).
+- **`upd-pkg`** — update everything installed, in this order: `brew update` + `brew upgrade --greedy` (mise itself included), `mise upgrade` for every global mise tool (SDK, runtimes, pwsh, `dotnet:` and `npm:` tools), az CLI extensions (skipped when `az` is not installed), `sudo mas upgrade` for App Store apps (mas 7+ needs root; the App Store app must be signed in), then `sudo softwareupdate -i -a` for macOS updates (no `-R`, so it never reboots mid-run; `-a` skips major OS upgrades). Repo-local tools in `.config/dotnet-tools.json` are left to each repo. Each step prints a cyan banner and closes with `✓ <step> done` or a red `✗ <step> failed: <what>` (an extension, or which command failed); the run ends with `✓ all done` or `✗ finished with failures: …` and exit status 1.
+- **`fish_title`** — the terminal tab label: a colored dot plus the shortened cwd. The dot is the point — `~/Projects/adnoc` is blue, `epam` green, `self` purple, `skills` yellow, `~/learn-terminal` orange, anything else white, and a shell with `SSH_TTY` set is red. Fish re-runs `fish_title` every prompt, so the dot follows `cd` with nothing to trigger by hand.
 - **`ssh`** — wraps `ssh` to set the tab title to a red dot plus the host argument before handing off, so a tab sitting on a remote host is obvious at a glance. Titles set by the remote shell take over from there; the next local prompt restores `fish_title`.
 - **`set-ado-pat [pat]`** — sets the Azure DevOps PAT as `ADNOC_FEED_TOKEN` in `~/.config/mise/config.local.toml` (created with `[env]` and `AZURE_DEVOPS_EXT_PAT` mapped to it if missing, `chmod 600`). Rejects anything but letters and digits, and checks the PAT against the ADO API first, so a bad paste never replaces a working token. mise loads it at the next prompt, so every shell and agent sees it. Prompts silently if no argument is given.
 - **`repos-tomain`** — switch every repo under cwd to its default branch (stashes dirty ones on confirm). Run inside a repo and it acts on that repo instead of its children.
@@ -208,7 +195,7 @@ A third rule disabling `cmd+h` was deleted rather than kept as a switch. `cmd+H`
 "conditions": [
     {
         "type": "frontmost_application_unless",
-        "bundle_identifiers": ["^com\\.microsoft\\.VSCode$", "^com\\.mitchellh\\.ghostty$"]
+        "bundle_identifiers": ["^com\\.microsoft\\.VSCode$"]
     }
 ]
 ```
@@ -253,7 +240,7 @@ macOS settings changed from stock, as `defaults write` commands. Run it on a fre
 - **Trackpad:** tap to click, natural scrolling off, no two-finger swipe back/forward.
 - **Windows:** double-clicking a title bar does not minimize, tiled windows have no margins, desktop icons hidden (`WindowManager HideDesktop`).
 - **Dock:** auto-hide, on the left, icon size 47. Finder opens in list view.
-- **App Shortcuts:** "Hide Visual Studio Code" and "Hide Ghostty" are moved to `cmd+opt+ctrl+shift+h`, which frees `cmd+h` (see [VS Code](#vs_codekeybindingsjson)). Ghostty's "Move Tab to New Window" goes on `cmd+shift+w`.
+- **App Shortcuts:** "Hide Visual Studio Code" is moved to `cmd+opt+ctrl+shift+h`, which frees `cmd+h` (see [VS Code](#vs_codekeybindingsjson)).
 - **System shortcuts:** Spotlight `cmd+space` is off because Raycast owns it. The screenshot shortcuts are off because Vorssaint owns them. Previous input source is moved to `shift+ctrl+opt+p` and next input source is off. Show Desktop (F11), Quick Note (`fn+q`) and a few others are off. Entries are written as raw `AppleSymbolicHotKeys` XML so number and bool types survive; the old-style `{ enabled = 0; }` form stores them as strings.
 
 Not scripted, set these by hand:
@@ -275,7 +262,7 @@ Global Claude Code settings, copied from `~/.claude/settings.json`.
 - **Plugins:** `caveman`, `ponytail` and [`claude-hud`](#claude-hud), each with its GitHub marketplace listed so a fresh machine can install them, plus `mattpocock-skills` from the built-in `claude-plugins-official` marketplace.
 - **Status line:** points at the claude-hud wrapper below.
 
-`settings.local.json` (one-off `Bash` allows) and the `settings.json.bak*` files are not mirrored.
+`settings.local.json` (one-off `Bash` allows) and the `settings.json.bak*` files are not mirrored. Neither is the `SessionStart` hook that calls `rex __internal session-start`: it belongs to the Rex terminal, not to this config.
 
 ## `claude-hud/`
 
@@ -298,7 +285,7 @@ defaults import com.vorssaint.utils vorssaint/com.vorssaint.utils.plist
 
 ## `handy/settings_store.json`
 
-[Handy](https://handy.computer) speech-to-text settings (`brew install --cask handy`). Whisper Large v3 (Q8), push-to-talk, language `en` (set `auto` to transcribe Russian) with spoken languages `en`, `ru`, filler-word removal on, and **Translate to English off**. With it on, Whisper outputs English for Russian speech. The toggle is hard to find in the UI, so this file is the reliable place to set it. Machine-local keys are stripped: post-processing API keys, onboarding and what's-new state, and microphone, output-device and GPU picks.
+[Handy](https://handy.computer) speech-to-text settings (`brew install --cask handy`). Whisper Large v3 (Q8), push-to-talk, language `auto` (transcribes English and Russian) with spoken languages `en`, `ru`, filler-word removal on, and **Translate to English off**. With it on, Whisper outputs English for Russian speech. The toggle is hard to find in the UI, so this file is the reliable place to set it. Machine-local keys are stripped: post-processing API keys, onboarding and what's-new state, and microphone, output-device and GPU picks.
 
 Restore with Handy quit:
 

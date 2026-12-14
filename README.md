@@ -255,7 +255,7 @@ Global Claude Code settings, copied from `~/.claude/settings.json`.
 
 ## `claude/CLAUDE.md`
 
-Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes every session use [`tbx`](#terminal-browser) instead of Chrome. Merge it into an existing file, do not overwrite: the live file also has a work-only section on compacting, not mirrored.
+Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes every session use [`tbx`](#terminal-browser) instead of Chrome, and sets the rules for syncing this repo: pull first, then decide each change one by one. Merge it into an existing file, do not overwrite: the live file also has a work-only section on compacting, not mirrored.
 
 ## `claude-hud/`
 

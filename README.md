@@ -208,6 +208,18 @@ The VPS accepts SSH only on its `tailscale0` interface; public port 22 is closed
 
 The server's node has Tailscale key expiry disabled in the admin console; otherwise it drops off the tailnet after 180 days and SSH is only reachable through the provider's web console.
 
+### Rex on the VPS
+
+The VPS runs a Rex server for the login user only, installed from a Mac without sudo. It connects over the SSH alias above, so nothing new listens on the network. To set it up again, or to add another Mac:
+
+1. `rex server install --label vps ssh://<host-alias>` installs the server (skip it if the server exists) and adds the host for the CLI. On another Mac, `rex hosts add vps ssh://<host-alias>` is enough. Check with `rex hosts check`.
+2. In Rex.app, run **Add Remote Host…** and enter `ssh://<host-alias>`. The app does not read the CLI's host list.
+3. On the VPS, `rex skill setup` installs the Claude Code hook, so conversations resume after the server restarts.
+
+Rex has no `tmux attach`: a live session opens only in a Rex app, never in Zed's terminal or plain SSH. With Zed, edit over its SSH connection and keep the terminals in Rex.app. Without an app, use `rex ls`, `rex capture -s <session>` and `rex send`.
+
+The always-on Claude agents are `claude-rc@<project>.service` user units on the VPS, each in a Rex session named `claude-<project>`. Restarting `rex.service` interrupts all of them; they come back by themselves and continue their last conversation. `upd` on the VPS updates Rex but never restarts its server.
+
 ## Raycast (not versioned)
 
 Nothing to commit — Raycast keeps its state in an encrypted `raycast-enc.sqlite` plus a `com.raycast.macos` plist that's mostly machine-local noise (per-monitor window position caches, analytics IDs, migration dates). None of it diffs or transplants.

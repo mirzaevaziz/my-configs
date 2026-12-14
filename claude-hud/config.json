@@ -8,20 +8,48 @@
     "showAheadBehind": true,
     "showFileStats": false
   },
+  "elementOrder": [
+    "project",
+    "addedDirs",
+    "context",
+    "promptCache",
+    "memory",
+    "usage",
+    "cacheHitRate",
+    "environment",
+    "tools",
+    "skills",
+    "mcp",
+    "agents",
+    "todos",
+    "sessionTime"
+  ],
   "display": {
-    "showTools": true,
+    "showTools": false,
     "showAgents": true,
     "showTodos": true,
     "showProject": true,
     "showDuration": true,
-    "showConfigCounts": true,
+    "showConfigCounts": false,
     "showSessionName": true,
     "showTokenBreakdown": true,
     "showSpeed": true,
     "showUsage": true,
-    "showSessionTokens": true,
+    "showSessionTokens": false,
     "showEffortLevel": true,
     "contextValue": "both",
-    "sevenDayThreshold": 0
+    "sevenDayThreshold": 0,
+    "showMemoryUsage": true,
+    "mergeGroups": [
+      [
+        "context",
+        "promptCache"
+      ],
+      [
+        "memory",
+        "usage"
+      ]
+    ],
+    "showPromptCache": true
   }
 }

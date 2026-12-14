@@ -27,7 +27,8 @@
   "disableArtifact": true,
   "statusLine": {
     "type": "command",
-    "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud-statusline.sh\""
+    "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud-statusline.sh\"",
+    "refreshInterval": 30
   },
   "enabledPlugins": {
     "caveman@caveman": true,

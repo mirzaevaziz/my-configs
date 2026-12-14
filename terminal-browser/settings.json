@@ -1,0 +1,10 @@
+{
+  "telemetry.usage": "off",
+  "telemetry.crashReports": "off",
+  "extensions.paths": [
+    "extensions/vimium",
+    "extensions/dark-reader",
+    "extensions/unhook",
+    "extensions/stands-adblocker"
+  ]
+}

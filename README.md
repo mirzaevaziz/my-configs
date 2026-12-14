@@ -147,6 +147,7 @@ Rex terminal config. Mirror of `~/.config/rex/init.lua`. The bindings are ported
 | `cmd+r` | rename the tab |
 | `shift+enter` | send `alt+enter` |
 | `cmd+ctrl+p` | session picker, moved off `cmd+k` |
+| `cmd+shift+b` | open `tbx` in a new tab, see [`terminal-browser/`](#terminal-browser) |
 
 Validate edits with `rex config check`, apply them with `rex config reload`.
 
@@ -264,12 +265,40 @@ Global Claude Code settings, copied from `~/.claude/settings.json`.
 
 `settings.local.json` (one-off `Bash` allows) and the `settings.json.bak*` files are not mirrored. Neither is the `SessionStart` hook that calls `rex __internal session-start`: it belongs to the Rex terminal, not to this config.
 
+## `claude/CLAUDE.md`
+
+Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes every session use [`tbx`](#terminal-browser) instead of Chrome. Merge it into an existing file, do not overwrite: the live file also has a work-only section on compacting, not mirrored.
+
 ## `claude-hud/`
 
 [claude-hud](https://github.com/jarrodwatts/claude-hud) status line for Claude Code. Install the plugin (`/plugin marketplace add jarrodwatts/claude-hud`, then enable `claude-hud@claude-hud`), then:
 
 - `config.json` goes to `~/.claude/plugins/claude-hud/config.json`. Expanded layout with two fixed rows under the model/project line, context + cache timer and RAM + usage limits (`mergeGroups`, `elementOrder`); agents and todos appear only when there are some. The tools, config counts and session tokens lines are off. `sevenDayThreshold: 0` shows the Weekly bar always; the default 80 hides it until 80% of the weekly limit is used.
 - `hud-statusline.sh` goes to `~/.claude/hud-statusline.sh`, with `"statusLine": {"type": "command", "command": "bash \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hud-statusline.sh\"", "refreshInterval": 30}` in `~/.claude/settings.json`. It wraps the plugin's latest cached `dist/index.js`: Claude Code gives the status line no `/dev/tty`, so it reads the width from the parent process's terminal. When RAM and usage don't fit one row, it joins them with their bars removed. It also drops the Context, RAM, Usage and Weekly labels, shortens `(resets in X)` to `X`, and turns the cache expiry time into a countdown (`refreshInterval` keeps it moving). RAM is recalculated as app + wired + compressed, as in Activity Monitor and Vorssaint, because claude-hud skips compressed memory. Pass a column count (`hud-statusline.sh 100`) to test a width. Node is the newest mise-installed one, read from `~/.local/share/mise/installs` rather than the shim, which would resolve the cwd project's mise config and need it trusted; falls back to `node` on `PATH`.
+
+## `terminal-browser/`
+
+`tbx` is my fork of [terminal-browser](https://github.com/zenbu-labs/terminal-browser), a browser inside the terminal. The `extensions` branch adds Chrome extensions, private certificate authorities, and the `tbx` / `tbx-update` scripts. It is built from source, so it needs node and rust from [mise](#miseglobaltoml). Do not use the Homebrew or `curl` build: it has none of these.
+
+`settings.json` goes to `~/.config/terminal-browser/settings.json`: telemetry off, four extensions. `tbx` copies the extensions (Vimium, Dark Reader, Unhook, Stands AdBlocker) from Chrome's Default profile, so install them in Chrome first.
+
+Install on a new Mac, from this repo's folder:
+
+```sh
+mkdir -p ~/.local/bin ~/.config/terminal-browser ~/.claude/skills
+cp -n terminal-browser/settings.json ~/.config/terminal-browser/settings.json
+git clone -b extensions https://github.com/mirzaevaziz/terminal-browser.git ~/Projects/self/terminal-browser
+cd ~/Projects/self/terminal-browser
+git remote add upstream https://github.com/zenbu-labs/terminal-browser.git
+ln -sfn "$PWD/scripts/tbx" ~/.local/bin/tbx
+ln -sfn "$PWD/scripts/tbx-update" ~/.local/bin/tbx-update
+tbx-update
+ln -sfn ~/.local/share/terminal-browser/app/skills/default/terminal-browser ~/.claude/skills/terminal-browser
+```
+
+`tbx-update` merges the newest upstream release, builds, tests and installs; run it again to update. Check with `tbx --version` (prints `local-<commit>`).
+
+Not mirrored: the `certificates.authorities` setting and its `.pem` in `~/.config/terminal-browser/certificates/` (work-only), and sign-ins. Copy the certificate by hand and sign in again on each Mac.
 
 ## `vorssaint/com.vorssaint.utils.plist`
 

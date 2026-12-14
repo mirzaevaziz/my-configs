@@ -131,22 +131,10 @@ Then fully quit VS Code (`cmd+Q`) and reopen. Equivalent to System Settings → 
 
 ## `rex/init.lua`
 
-Rex terminal config. Mirror of `~/.config/rex/init.lua`. The bindings are ported from [`zed/keymap.json`](#zed).
+Rex terminal config. Mirror of `~/.config/rex/init.lua`. Rex's default key bindings, plus one:
 
 | keys | action |
 | --- | --- |
-| `cmd+j` / `cmd+k` | previous / next tab |
-| `cmd+l` | focus the next pane (macOS owns `cmd+h`) |
-| `cmd+shift+hjkl` | move the pane left / down / up / right |
-| `cmd+opt+hjkl` | focus the pane left / below / above / right |
-| `cmd+ctrl+h` / `cmd+ctrl+l` | resize the pane left / right |
-| `cmd+ctrl+j` / `cmd+ctrl+k` | move the tab backward / forward |
-| `cmd+opt+f`, `cmd+ctrl+enter` | zoom the pane |
-| `cmd+shift+enter` | new tab |
-| `cmd+[` / `cmd+]` | previous / next tab |
-| `cmd+r` | rename the tab |
-| `shift+enter` | send `alt+enter` |
-| `cmd+ctrl+p` | session picker, moved off `cmd+k` |
 | `cmd+shift+b` | open `tbx` in a new tab, see [`terminal-browser/`](#terminal-browser) |
 
 Validate edits with `rex config check`, apply them with `rex config reload`.

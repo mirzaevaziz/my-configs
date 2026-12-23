@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>SUAutomaticallyUpdate</key>
+	<true/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>Workspace.activityGrouping</key>
+	<string>priority</string>
+	<key>Workspace.appearance</key>
+	<string>dark</string>
+	<key>Workspace.darkThemeID</key>
+	<string>merino-dark</string>
+	<key>Workspace.launchKeyboardLayoutID</key>
+	<string>com.apple.keylayout.ABC</string>
+	<key>Workspace.lightThemeID</key>
+	<string>merino-light</string>
+	<key>Workspace.paneDensity</key>
+	<string>compact</string>
+	<key>Workspace.showsActivePaneBorder</key>
+	<false/>
+	<key>Workspace.tabIconTintMode</key>
+	<string>off</string>
+	<key>Workspace.terminalFontPointSize</key>
+	<real>15.0</real>
+	<key>Workspace.terminalPaddingColor</key>
+	<string>background</string>
+	<key>Workspace.terminalPaddingX</key>
+	<real>10.0</real>
+	<key>Workspace.terminalPaddingY</key>
+	<real>4.0</real>
+	<key>rex.agents.names-sessions</key>
+	<false/>
+	<key>rex.server.automatic-restart-enabled</key>
+	<true/>
+	<key>rex.server.run-mode</key>
+	<string>bundled</string>
+</dict>
+</plist>

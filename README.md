@@ -129,7 +129,9 @@ Then fully quit VS Code (`cmd+Q`) and reopen. Equivalent to System Settings → 
 - `cmd+; cmd+l` — rerun last test (replaces default debug-last-run binding)
 - `ctrl+shift+alt+w` — close panel
 
-## `rex/init.lua`
+## `rex/`
+
+### `init.lua`
 
 Rex terminal config. Mirror of `~/.config/rex/init.lua`. Rex's default key bindings, plus one:
 
@@ -138,6 +140,20 @@ Rex terminal config. Mirror of `~/.config/rex/init.lua`. Rex's default key bindi
 | `cmd+shift+b` | open `tbx` in a new tab, see [`terminal-browser/`](#terminal-browser) |
 
 Validate edits with `rex config check`, apply them with `rex config reload`.
+
+### `com.superlogical.rex.plist`
+
+Rex.app settings, from the `com.superlogical.rex` defaults domain: dark appearance with the Merino themes, compact panes, 15 pt terminal font, padding, activity grouped by priority, automatic updates. Machine-local keys are stripped: window frames, last session, activity history, host and sync state, update and onboarding bookkeeping. Remote control and tailnet access are left out too, so a restore never opens a new Mac to remote connections; turn them on in Rex's settings.
+
+Restore on a new machine with Rex quit. `defaults import` replaces the whole domain, so only run it on a fresh install:
+
+```sh
+defaults import com.superlogical.rex rex/com.superlogical.rex.plist
+```
+
+### Agent skill and hook
+
+`rex skill setup` installs the `rex` skill into `~/.claude/skills` and `~/.agents/skills`, and the `SessionStart` hook into `~/.claude/settings.json`. The skill is a stub that reads its guide from the installed CLI, so it is not copied here. Safe to re-run; check with `rex skill status`.
 
 ## `fish/`
 
@@ -264,7 +280,7 @@ Global Claude Code settings, copied from `~/.claude/settings.json`.
 - **Plugins:** `caveman`, `ponytail` and [`claude-hud`](#claude-hud), each with its GitHub marketplace listed so a fresh machine can install them, plus `mattpocock-skills` from the built-in `claude-plugins-official` marketplace.
 - **Status line:** points at the claude-hud wrapper below.
 
-`settings.local.json` (one-off `Bash` allows) and the `settings.json.bak*` files are not mirrored. Neither is the `SessionStart` hook that calls `rex __internal session-start`: it belongs to the Rex terminal, not to this config.
+`settings.local.json` (one-off `Bash` allows) and the `settings.json.bak*` files are not mirrored. The `SessionStart` hook tells Claude which [Rex](#rex) pane it runs in, and does nothing where Rex is not installed.
 
 ## `claude/CLAUDE.md`
 
@@ -334,7 +350,7 @@ Personal agent skills, packaged as `SKILL.md` files with frontmatter (`name`, `d
 - **[`engineering/review-bundle`](skills/engineering/review-bundle/SKILL.md)** — Run three reviews (code-review, security-review, simplify) over the current diff, collect every finding into one markdown file, then hand it to `/grill-with-docs`.
 - **[`engineering/writing-great-skills`](skills/engineering/writing-great-skills/SKILL.md)** — Reference for writing and editing skills: the vocabulary and principles that make a skill predictable. Manual-only (`disable-model-invocation`), with a `GLOSSARY.md` of its terms.
 
-Not mirrored from `~/.claude/skills`: the `rcm-*` skills (work-only), `connect-gpu-server` (names a private host), and `caveman`, `find-skills`, `herdr`, `socratic-tutor` (third-party).
+Not mirrored from `~/.claude/skills`: the `rcm-*` skills (work-only), `connect-gpu-server` (names a private host), `rex` (installed by [`rex skill setup`](#agent-skill-and-hook)), and `caveman`, `find-skills`, `herdr`, `socratic-tutor` (third-party).
 
 ## Third-party skills (not versioned)
 

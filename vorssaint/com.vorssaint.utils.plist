@@ -4,6 +4,8 @@
 <dict>
 	<key>appOutputDevices</key>
 	<dict/>
+	<key>appVolumeBoostFollowsCurve</key>
+	<true/>
 	<key>appVolumes</key>
 	<dict/>
 	<key>appVolumesArePositions</key>
@@ -207,11 +209,17 @@
 	<true/>
 	<key>menuBarBattery</key>
 	<true/>
+	<key>menuBarBatteryTemperature</key>
+	<false/>
 	<key>menuBarCPU</key>
 	<true/>
 	<key>menuBarCPUTemperature</key>
+	<true/>
+	<key>menuBarFanSpeed</key>
 	<false/>
 	<key>menuBarGPU</key>
+	<false/>
+	<key>menuBarGPUTemperature</key>
 	<false/>
 	<key>menuBarHideIconWithMetrics</key>
 	<false/>
@@ -221,16 +229,30 @@
 	<string>both</string>
 	<key>menuBarMetricAppearance</key>
 	<string>values</string>
+	<key>menuBarPeripheralBattery</key>
+	<false/>
 	<key>menuBarPower</key>
 	<false/>
 	<key>menuBarSeparateMetrics</key>
 	<false/>
+	<key>menuBarUsageBarCriticalColor</key>
+	<string>#FF453A</string>
+	<key>menuBarUsageBarElevatedColor</key>
+	<string>#FFD60A</string>
+	<key>menuBarUsageBarHighThreshold</key>
+	<integer>90</integer>
+	<key>menuBarUsageBarMediumThreshold</key>
+	<integer>70</integer>
+	<key>menuBarUsageBarNormalColor</key>
+	<string>#64D2FF</string>
 	<key>mixerHeadphonesDisconnectSilenceAllowed</key>
 	<true/>
 	<key>monitorAlertBattery</key>
 	<true/>
 	<key>monitorAlertBatteryPercent</key>
 	<integer>15</integer>
+	<key>monitorAlertBatteryTemperatureThreshold</key>
+	<integer>40</integer>
 	<key>monitorAlertCPU</key>
 	<true/>
 	<key>monitorAlertCPUTemperature</key>
@@ -288,7 +310,7 @@
 	<key>notchClipboard</key>
 	<false/>
 	<key>notchCustomHeight</key>
-	<real>260.0</real>
+	<real>640.0</real>
 	<key>notchCustomWidth</key>
 	<real>520.6796875</real>
 	<key>notchDownloadsEnabled</key>
@@ -384,6 +406,8 @@
 	<true/>
 	<key>screenshotShowLastRegion</key>
 	<true/>
+	<key>screenshotWatermarkStyle</key>
+	<string>{"anchor":"bottomTrailing","size":0.3,"rotation":0,"kind":"text","opacity":0.4,"text":"","color":"white"}</string>
 	<key>scrollInverterHorizontalEnabled</key>
 	<false/>
 	<key>scrollSpeedEnabled</key>

@@ -38,3 +38,4 @@ end
 # editor
 set -gx EDITOR nvim
 set -gx VISUAL nvim
+alias vim nvim

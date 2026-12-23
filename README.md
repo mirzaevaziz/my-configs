@@ -256,9 +256,11 @@ To re-sync, read each key back with `defaults read` (or `defaults -currentHost r
 
 Global Claude Code settings, copied from `~/.claude/settings.json`.
 
-- **Model:** Opus at `high` effort, `latest` update channel, `dark-ansi` theme. `modelSettings` gives every model a 1M-token `autoCompactWindow`, and Fable 5.2 `xhigh` effort.
-- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Auto mode always allows edits under `.claude/skills/` plus `dotnet build`/`dotnet test`, and soft-denies `az * delete`. The live `autoMode.environment` block (work org context) and the `PreToolUse` hook running `~/.claude/hooks/rcm-guards.py` are work-only and not mirrored. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
-- **Off:** claude.ai connectors, bundled skills, workflows, artifacts.
+- **Model:** Opus at `high` effort, `latest` update channel, `dark-ansi` theme. `modelSettings` gives every model a 500k-token `autoCompactWindow`, Fable 5.2 `xhigh` effort and Sonnet 5.6 `high`.
+- **Permissions:** `auto` default mode, with the permission prompts for auto and dangerous mode skipped. Auto mode always allows edits under `.claude/skills/` plus `dotnet build`/`dotnet test`, and soft-denies `az * delete`. The live `autoMode.environment` block (work org context), `additionalDirectories` (work repos path) and the `PreToolUse` hook are work-only and not mirrored. Tools denied: plan mode, `AskUserQuestion`, cron, `SendMessage`, notebooks and a few others.
+- **Bash output:** `BASH_MAX_OUTPUT_LENGTH` is 12000 characters; longer output goes to a file and Claude sees a short preview, which keeps logs out of the context.
+- **Off:** claude.ai connectors, bundled skills, workflows, artifacts, and AI attribution in commits and PRs (`attribution` texts are empty).
+- **Manual-only skills:** `skillOverrides` sets the `anthropic-skills` for office files, widgets, browser and computer use, and a few others to `user-invocable-only`: Claude never starts them itself, but they still run when called by name.
 - **Plugins:** `caveman`, `ponytail` and [`claude-hud`](#claude-hud), each with its GitHub marketplace listed so a fresh machine can install them, plus `mattpocock-skills` from the built-in `claude-plugins-official` marketplace.
 - **Status line:** points at the claude-hud wrapper below.
 
@@ -266,7 +268,7 @@ Global Claude Code settings, copied from `~/.claude/settings.json`.
 
 ## `claude/CLAUDE.md`
 
-Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes every session use [`tbx`](#terminal-browser) instead of Chrome, and sets the rules for syncing this repo: pull first, then decide each change one by one. Merge it into an existing file, do not overwrite: the live file also has a work-only section on compacting, not mirrored.
+Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes every session finish a task with a fixed-shape report, use [`tbx`](#terminal-browser) instead of Chrome, and follow the rules for syncing this repo: pull first, then decide each change one by one. Merge it into an existing file, do not overwrite: the live file also has a work-only section on compacting, not mirrored.
 
 ## `claude-hud/`
 
@@ -279,7 +281,7 @@ Global instructions for Claude Code, goes to `~/.claude/CLAUDE.md`. It makes eve
 
 `tbx` is my fork of [terminal-browser](https://github.com/zenbu-labs/terminal-browser), a browser inside the terminal. The `extensions` branch adds Chrome extensions, private certificate authorities, and the `tbx` / `tbx-update` scripts. It is built from source, so it needs node and rust from [mise](#miseglobaltoml). Do not use the Homebrew or `curl` build: it has none of these.
 
-`settings.json` goes to `~/.config/terminal-browser/settings.json`: telemetry off, four extensions. `tbx` copies the extensions (Vimium, Dark Reader, Unhook, Stands AdBlocker) from Chrome's Default profile, so install them in Chrome first.
+`settings.json` goes to `~/.config/terminal-browser/settings.json`: telemetry off, toolbar on, four extensions. `tbx` copies the extensions (Vimium, Dark Reader, Unhook, Stands AdBlocker) from Chrome's Default profile, so install them in Chrome first.
 
 Install on a new Mac, from this repo's folder:
 

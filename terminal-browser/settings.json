@@ -6,5 +6,6 @@
     "extensions/dark-reader",
     "extensions/unhook",
     "extensions/stands-adblocker"
-  ]
+  ],
+  "window.toolbar": "on"
 }

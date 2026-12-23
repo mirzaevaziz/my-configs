@@ -1,3 +1,12 @@
+# End-of-run report
+
+Finish every task with a short report in this exact shape:
+
+- **Changed:** files touched, one line each, and why
+- **Verified:** what you ran (build, tests) and the result
+- **Not verified / uncertain:** anything you assumed or could not check
+- **Needs my decision:** open questions, if any
+
 # Browser
 
 Use `tbx` (the terminal-browser skill, same commands) to show or check web pages. Use Chrome only when I ask for it or when a page needs my Chrome login.

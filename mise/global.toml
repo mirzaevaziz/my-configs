@@ -17,3 +17,7 @@ powershell = "latest" # Microsoft's self-contained tarball, no .NET needed
 "dotnet:roslyn-language-server" = { version = "latest", prerelease = true } # ships prereleases only
 
 "npm:confluence-cli" = "latest"
+
+[settings]
+# These feeds give no release date, so the 24h age check can only warn.
+minimum_release_age_excludes = ["dotnet:ilspycmd", "dotnet:csharpier"]

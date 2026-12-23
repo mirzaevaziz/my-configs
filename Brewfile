@@ -1,8 +1,6 @@
 tap "chrisedwards/tap", "https://github.com/ChrisEdwards/homebrew-tap", trusted: true
 tap "homebrew-ffmpeg/ffmpeg"
 tap "powershell/tap", trusted: true
-# Tool for emulating mouse and keyboard events
-brew "cliclick"
 # Container runtimes on MacOS (and Linux) with minimal setup
 brew "colima"
 # Pack, ship and run any application as a lightweight container
@@ -23,8 +21,6 @@ brew "fzf"
 brew "gh"
 # Tool for glamorous shell scripts
 brew "gum"
-# Review-first terminal diff viewer for agent-authored changesets
-brew "hunk"
 # Tools and libraries to manipulate images in select formats
 brew "imagemagick"
 # Lazier way to manage everything docker
@@ -95,8 +91,6 @@ cask "karabiner-elements"
 cask "keka"
 # Open-source keystroke visualiser
 cask "keycastr"
-# Simple application that will prevent iTunes or Apple Music from launching
-cask "notunes"
 # Open-source software for live streaming and screen recording
 cask "obs"
 # Open source virtual/remote desktop application
